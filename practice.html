@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PLASMA PENGU</title>
+  <style>
+:root{
+  --bg:#07120a; /* very dark green */
+  --panel:#0f1912;
+  --accent:#b8ff35; /* neon-lime */
+  --muted:#9aa09a;
+  --glass: rgba(255,255,255,0.02);
+  --card-radius:18px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at center, rgba(22,32,20,0.6), transparent), 
+              linear-gradient(180deg,#04110a,#07120a);
+  color:#e6efe6;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+  line-height:1.5;
+}
+
+/* ========== HEADER ========== */
+.site-header{
+  display:flex;align-items:center;gap:24px;padding:22px 24px;flex-wrap:wrap;
+}
+.site-header .logo{font-size:28px}
+.nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}
+
+/* ========== HERO ========== */
+.hero{padding:40px 24px}
+.hero-inner{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.hero-left{flex:1;min-width:280px}
+.hero-right{flex:1;min-width:280px}
+.eyebrow{font-weight:300;font-size:2.5rem;margin:8px 0}
+.title{font-weight:300;font-size:3rem;margin:0;line-height:1.1}
+.logo-eye{color:var(--accent);padding:0 6px}
+.lead{color:var(--muted);font-size:1rem;margin-top:18px}
+.cta-row{margin:26px 0}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat{background:var(--panel);padding:20px;border-radius:14px;min-width:120px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,0.6)}
+.stat-num{font-size:1.5rem;font-weight:700}
+.stat-label{color:var(--muted);font-size:0.8rem;margin-top:6px}
+
+.video-container{max-width:70%;border-radius:10px;margin:auto;padding:10px;background-color:#0f1912;border:1px solid #333}
+video{border-radius:10px;width:100%;height:auto;display:block}
+
+/* ========== PERFORMANCE SECTION ========== */
+.performance-section{padding:60px 24px}
+.perf-container{display:flex;gap:40px;align-items:center;max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.perf-left,.perf-right{flex:1;min-width:280px}
+.slideshow{position:relative;overflow:hidden;border-radius:20px;background:var(--panel);box-shadow:0 8px 20px rgba(0,0,0,0.6);padding:12px;border:3px solid var(--accent)}
+.slide{display:none;text-align:center}
+.slide.active{display:block}
+.slide img{width:100%;height:auto;border-radius:14px}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:var(--accent);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:#04110a;box-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.slide-btn.prev{left:12px}
+.slide-btn.next{right:12px}
+
+.perf-right h2{font-size:2rem;font-weight:400;line-height:1.2;margin-bottom:18px}
+.highlight{background:#6f41ff;color:white;padding:6px 12px;border-radius:6px;font-weight:700}
+.perf-right p{color:var(--muted);margin-bottom:22px;font-size:1rem}
+
+/* ========== PRODUCTS SECTION ========== */
+.products-section{background:#ccff00;padding:60px 24px;text-align:center}
+.products-title{font-size:2.5rem;font-weight:700;color:#04110a;margin-bottom:12px}
+.products-subtitle{font-size:1rem;color:#04110a;margin-bottom:40px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1280px;margin:0 auto}
+.product-card{background:#000;color:#fff;padding:20px;border-radius:18px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,0.5);transition:transform .3s ease}
+.product-card:hover{transform:translateY(-6px)}
+.product-card img{width:100%;border-radius:12px;margin-bottom:16px}
+.product-card h3{font-size:1.2rem;margin-bottom:8px}
+.product-card p{font-size:1rem;color:#ddd}
+.soon{color:#aaa;font-size:0.85em}
+
+/* ========== FLOWCHART SECTION ========== */
+.flowchart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  align-items: start;
+  padding:40px 20px;
+}
+.box {
+  border: 2px solid #dfff00;
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  background: rgba(20, 30, 20, 0.8);
+  box-shadow: 0 0 8px #dfff00;
+  font-size:0.9rem;
+}
+.overvalued {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 10px #8b5cf6;
+  color: #8b5cf6;
+}
+.undervalued {
+  border-color: #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+  color: #00ff88;
+}
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  background: #dfff00;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  font-size:1rem;
+}
+
+/* ========== MEDIA QUERIES ========== */
+@media(max-width:1024px){
+  .title{font-size:2.2rem}
+  .eyebrow{font-size:2rem}
+}
+@media(max-width:768px){
+  .perf-container{flex-direction:column;text-align:center}
+  .perf-right h2{font-size:1.6rem}
+  .products-title{font-size:2rem}
+}
+@media(max-width:480px){
+  .hero{padding:20px}
+  .stats{flex-direction:column;align-items:stretch}
+  .site-header{padding:16px}
+  .products-subtitle{font-size:0.9rem}
+}
+
+/* CTA Section */
+.cta-section {
+  background: radial-gradient(circle at center, rgba(22,32,20,0.7), transparent),
+              linear-gradient(180deg, #04110a, #07120a);
+  text-align: center;
+  padding: 80px 24px;
+  color: #fff;
+}
+
+.cta-title {
+  font-size: 2.8rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.cta-subtitle {
+  font-size: 1.1rem;
+  color: #bbb;
+  margin-bottom: 40px;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.btn-primary {
+  background: #ccff00;
+  color: #04110a;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover { transform: translateY(-3px); }
+
+.btn-secondary {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 30px;
+  border: none;
+  cursor: not-allowed;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.cta-footer {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.cta-footer .logo-eye {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #bbb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-links a:hover { color: #ccff00; }
+
+.contract {
+  color: #9aa09a;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.copyright {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .cta-title { font-size: 2rem; }
+  .cta-subtitle { font-size: 1rem; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 320px; }
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+    <div class="logo">👁️</div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1 class="eyebrow">PLASMA PENGU</h1>
+        <h1 class="title">plasma's first <span class="logo-eye">pengu</span></h1>
+        <p class="lead">A decentralized force for good on the Plasma Chain</p>
+
+        <div class="cta-row">
+          <a href="https://x.com/plasmapengu/status/1973334718272905591?t=NXPJndjAtRNF5GR_cnPOfQ&s=19"><button id="accessBtn" class="btn primary">Access The League</button></a>
+          
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-num">JOIN</div><div class="stat-label">THE LEAGUE</div></div>
+          <div class="stat"><div class="stat-num">SHAPE</div><div class="stat-label">THE FUTURE</div></div>
+          <div class="stat"><div class="stat-num">DEFEND</div><div class="stat-label">THE CHAIN</div></div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+
+        <div class="video-container">
+        <video src="berku.mp4" loop autoplay></video>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+<section class="performance-section">
+<div class="perf-container">
+<div class="perf-left">
+<div class="slideshow" aria-roledescription="carousel">
+<div class="slide active" role="group" aria-label="Slide 1">
+<img src="plasma 1.jpeg" alt="Performance Heatmap 1">
+</div>
+<div class="slide" role="group" aria-label="Slide 2">
+<img src="plasma 2.jpeg" alt="Performance Heatmap 2">
+</div>
+<div class="slide" role="group" aria-label="Slide 3">
+<img src="plasma 3.jpeg" alt="Performance Heatmap 3">
+</div>
+
+
+<button class="slide-btn prev" aria-label="Previous slide">⟵</button>
+<button class="slide-btn next" aria-label="Next slide">⟶</button>
+</div>
+</div>
+
+
+<div class="perf-right">
+<h2><span class="highlight">Saviour Of Our Chain</span><br>When The Chain Calls<br>He Answers</h2>
+<p>A Pengu dedicated to shaping a brighter future for Plasma chain.</p>
+<a href="https://x.com/plasmapengu/status/1973334718272905591?t=NXPJndjAtRNF5GR_cnPOfQ&s=19"><button class="btn primary">Access Now</button></a>
+
+</div>
+</div>
+</section>
+
+<section class="products-section">
+<h2 class="products-title">PLASMA PENGU</h2>
+<p class="products-subtitle">Power for the Degen, strength for the chain.</p>
+
+
+<div class="products-grid">
+<div class="product-card">
+<img src="plasma 4.jpeg" alt="Dashboard" class="product-img">
+<!-- <h3>SUPER PENGU</h3> -->
+<p>Keeping the chain safe and light for everyone.</p>
+</div>
+
+
+<div class="product-card">
+<img src="plasma 5.jpeg" alt="Telegram App" class="product-img">
+<!-- <h3>WONDER POLLY</h3> -->
+<p>When fees rise, he slides in to keep things cool.</p>
+</div>
+
+
+<div class="product-card">
+<img src="plasma 6.jpeg" alt="API Key" class="product-img">
+<!-- <h3>FAST NOOT<span class="soon"></span></h3> -->
+<p>With the speed of ice and the strength of the Arctic, he powers apps at scale — securely, affordably.</p>
+</div>
+</div>
+</section>
+      <H1 style="margin: auto 0; display: flex; justify-content: center;
+      align-items: center;
+      ">ROADMAP</H1>
+  <div class="flowchart">
+    <div class="box" style="font-weight: bold; font-size: 25px; 
+    border: 1px solid blue; box-shadow: 0 2px 5px blue;
+    ">PHASE 1</div>
+    <div class="box" style="font-weight: bold; font-size: 25px;
+    border: 1px solid red; box-shadow: 0 2px 5px red;
+    " rowspan="6">PHASE 2</div>
+    <div class="box" style="border: 1px solid red; box-shadow: 0 2px 5px red;">PARTNERSHIPS</div>
+    <div class="box" style="border: 1px solid red; box-shadow: 0 2px 5px red;">GIVEAWAYS</div>
+
+    <div class="box" style="font-weight: bold; font-size: 25px;">PHASE 3</div>
+    <div class="box" rowspan="6" id="difference" style="font-weight: bold; font-size: 25px; 
+    border: 1px solid white; box-shadow: 0 2px 5px white;
+    ">PHASE 4</div>
+    <div class="box undervalued" id="undervalued" style="border: 1px solid white; box-shadow: 0 2px 5px white;">SOON</div>
+    <div class="box overvalued" id="overvalued" style="border: 1px solid rgb(252, 252, 253); box-shadow: 0 2px 5px rgb(250, 250, 251);">SOON</div>
+
+    <div class="box" style="border: 1px solid blue; box-shadow: 0 2px 5px blue;"> THE LAUNCH</div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <div class="box">NFT CREATION</div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <div class="box" style="border: 1px solid blue; box-shadow: 0 2px 5px blue;">PROMOTION ON X</div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <div class="box">ART CONTESTS</div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- <div style="position: absolute; bottom: 50px;">
+    <button onclick="runModel()">Run Model</button>
+  </div> -->
+
+  <!-- CTA SECTION -->
+<section class="cta-section">
+  <h2 class="cta-title">The next billion Pengu</h2>
+  <p class="cta-subtitle">Keeping your transactions fast, secure, and affordable."</p>
+
+  <!-- <div class="cta-buttons">
+    <button class="btn-primary">Y Oracle</button>
+    <button class="btn-secondary">API (Coming Soon)</button>
+  </div> -->
+
+  <div class="cta-footer">
+    <div class="logo-eye">👁️</div>
+    <div class="footer-links">
+      <a href="https://x.com/plasmapengu/status/1973334718272905591?t=NXPJndjAtRNF5GR_cnPOfQ&s=19">Twitter</a>
+      <a href="https://t.me/Plasma_Pengu">Telegram</a>
+      <a href="#">Documentation</a>
+    </div>
+    <p class="contract">CA:SOON</p>
+    <p class="copyright">Copyright © PLASMA PENGU 2025. All rights reserved</p>
+  </div>
+</section>
+
+
+
+  <script>
+      // All interactive code wrapped in DOMContentLoaded to avoid timing issues
+document.addEventListener('DOMContentLoaded', ()=>{
+// Access button behaviour
+const accessBtn = document.getElementById('accessBtn');
+if(accessBtn){
+accessBtn.addEventListener('click', ()=>{
+accessBtn.classList.toggle('active');
+if(accessBtn.classList.contains('active')){
+accessBtn.textContent = 'Accessing...';
+setTimeout(()=> accessBtn.textContent = 'Access Oracle', 900);
+}
+});
+}
+
+
+// Gauge animation (optional)
+const needle = document.getElementById('gaugeNeedle');
+if(needle){
+let angle = -15; let dir = 1;
+function animateNeedle(){
+angle += dir * 0.3;
+if(angle > 40) dir = -1;
+if(angle < -40) dir = 1;
+needle.style.transform = `rotate(${angle}deg)`;
+requestAnimationFrame(animateNeedle);
+}
+requestAnimationFrame(animateNeedle);
+}
+
+
+// Slideshow logic
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prevBtn = document.querySelector('.slide-btn.prev');
+const nextBtn = document.querySelector('.slide-btn.next');
+let slideIndex = slides.findIndex(s => s.classList.contains('active'));
+if(slideIndex === -1) slideIndex = 0;
+
+
+function showSlide(index){
+slides.forEach((s,i)=> s.classList.toggle('active', i===index));
+}
+
+
+if(prevBtn) prevBtn.addEventListener('click', ()=>{
+slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+showSlide(slideIndex);
+});
+
+
+if(nextBtn) nextBtn.addEventListener('click', ()=>{
+slideIndex = (slideIndex + 1) % slides.length;
+showSlide(slideIndex);
+});
+
+
+// Auto-slide with pause on hover
+let autoSlide = setInterval(()=>{
+slideIndex = (slideIndex + 1) % slides.length;
+showSlide(slideIndex);
+}, 5000);
+});
+
+    function runModel() {
+      // Example: Simulated predicted vs actual
+      let predicted = (Math.random() * 100).toFixed(2);
+      let actual = (Math.random() * 100).toFixed(2);
+      let diff = (predicted - actual).toFixed(2);
+
+      document.querySelector("#difference").innerText = 
+        `Prediction - Actual = ${diff}`;
+
+      if (diff > 0) {
+        document.querySelector("#overvalued").style.opacity = "1";
+        document.querySelector("#undervalued").style.opacity = "0.3";
+      } else {
+        document.querySelector("#undervalued").style.opacity = "1";
+        document.querySelector("#overvalued").style.opacity = "0.3";
+      }
+    }
+
+    // Initialize hidden states
+    document.querySelector("#overvalued").style.opacity = "0.3";
+    document.querySelector("#undervalued").style.opacity = "0.3";
+  </script>
+</body>
+</html>
